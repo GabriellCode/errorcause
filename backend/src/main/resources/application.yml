@@ -1,0 +1,29 @@
+server:
+  port: ${SERVER_PORT:8085}
+
+spring:
+  application:
+    name: errorcause-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/errorcause}
+    username: ${SPRING_DATASOURCE_USERNAME:errorcause}
+    password: ${SPRING_DATASOURCE_PASSWORD:errorcause_dev_pass}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+errorcause:
+  jwt:
+    secret: ${JWT_SECRET:ErrorCauseSuperSecretKeyForJwtAndJtiValidation2026CorneliusLocalEngine!}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  ollama:
+    base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+    default-model: ${OLLAMA_MODEL:llama3.2:latest}
+    timeout-seconds: ${OLLAMA_TIMEOUT_SECONDS:240}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173}

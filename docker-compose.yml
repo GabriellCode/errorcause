@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: errorcause-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-errorcause}
+      POSTGRES_USER: ${POSTGRES_USER:-errorcause}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-errorcause_dev_pass}
+    ports:
+      - "${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - errorcause_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-errorcause} -d ${POSTGRES_DB:-errorcause}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  errorcause_pgdata:
