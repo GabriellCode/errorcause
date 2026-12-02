@@ -43,6 +43,13 @@ ErrorCause/
 
 ## Como Executar
 
+### Atalhos `.bat` no Windows (início rápido separado)
+
+- **Site Web (React.js):** dê duplo clique em `iniciar-site.bat` (sobe o PostgreSQL e o Backend Spring Boot automaticamente se ainda não estiverem ativos, inicia o React e abre `http://localhost:5173`).
+- **Aplicativo Desktop (JavaFX):** dê duplo clique em `iniciar-app.bat` (sobe o PostgreSQL e o Backend Spring Boot automaticamente se ainda não estiverem ativos e abre a janela JavaFX).
+
+### Execução manual
+
 ### 1. Subir o PostgreSQL
 
 ```bash
